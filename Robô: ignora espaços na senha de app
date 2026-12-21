@@ -175,7 +175,7 @@ def main():
             open(os.path.join(RAIZ, "previa", f"{x['id']}.txt"), "w", encoding="utf-8").write(tx)
         print("Prévia gravada em previa/.")
         return 0
-    user, senha = os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASS"]
+    user, senha = os.environ["GMAIL_USER"].strip(), os.environ["GMAIL_APP_PASS"].replace(" ", "").strip()
     falhas = 0
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context()) as s:
         try:
