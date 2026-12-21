@@ -1,0 +1,3 @@
+# ids de contas que NAO recebem (fictícias/teste). Um por linha.
+barbearia-dom-vito
+espaco-beleza-aurora

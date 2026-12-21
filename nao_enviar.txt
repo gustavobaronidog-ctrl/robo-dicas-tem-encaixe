@@ -1,0 +1,1 @@
+# e-mails que pediram para sair. Um por linha.
