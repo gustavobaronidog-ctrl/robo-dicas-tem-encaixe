@@ -1,0 +1,37 @@
+name: Dica das 8h
+
+on:
+  schedule:
+    # 10:47 UTC = 07:47 em Brasília. O GitHub costuma atrasar alguns minutos, então chega perto das 8h.
+    - cron: "47 10 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      teste_para:
+        description: "Opcional: manda SÓ para este e-mail (teste)"
+        required: false
+      numero:
+        description: "Opcional: número da mensagem (1 a 20) para o teste"
+        required: false
+
+concurrency:
+  group: dica-das-8h
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install firebase-admin
+      - name: Enviar
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASS: ${{ secrets.GMAIL_APP_PASS }}
+          TEST_TO: ${{ github.event.inputs.teste_para }}
+          FORCAR_N: ${{ github.event.inputs.numero }}
+        run: python enviar.py
